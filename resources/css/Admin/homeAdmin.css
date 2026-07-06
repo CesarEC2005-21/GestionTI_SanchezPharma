@@ -1,0 +1,581 @@
+/* Importar fuentes modernas */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Contenedor principal */
+.homeAdmin {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Título principal */
+.homeAdmin>h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+    position: relative;
+}
+
+.homeAdmin>h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: var(--gradient-accent);
+    border-radius: 2px;
+}
+
+/* Sección de bienvenida */
+.welcome-section {
+    background: var(--gradient-surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.6s ease-out 0.2s both;
+}
+
+.welcome-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-accent);
+}
+
+.welcome-section::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+    pointer-events: none;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    color: var(--admin-text);
+}
+
+.welcome-content h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--admin-text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+}
+
+.welcome-content p {
+    font-size: 1.1rem;
+    color: var(--admin-text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+.welcome-content p:last-child {
+    font-weight: 600;
+    color: var(--admin-accent-light);
+    font-size: 1rem;
+}
+
+/* Grid de estadísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+    animation: slideUp 0.6s ease-out 0.4s both;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-normal);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--admin-accent-light);
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--admin-text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--admin-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.stat-change {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.stat-change.positive {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--admin-success);
+}
+
+.stat-change.negative {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--admin-error);
+}
+
+/* Título de funcionalidades */
+.homeAdmin h2[style*="color: #2c3e50"] {
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    background: var(--gradient-primary) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    text-align: center !important;
+    margin-bottom: 3rem !important;
+    letter-spacing: -0.01em !important;
+    position: relative;
+}
+
+.homeAdmin h2[style*="color: #2c3e50"]::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+/* Grid de funcionalidades */
+.functionalities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    animation: slideUp 0.6s ease-out 0.6s both;
+}
+
+.functionality-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.functionality-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-normal);
+}
+
+.functionality-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--admin-secondary);
+}
+
+.functionality-card:hover::before {
+    transform: scaleX(1);
+}
+
+.functionality-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--admin-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.functionality-card h3 i {
+    font-size: 1.2rem;
+    color: var(--admin-accent);
+    background: rgba(245, 158, 11, 0.1);
+    padding: 0.5rem;
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.functionality-card p {
+    color: var(--admin-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.card-link {
+    background: var(--gradient-accent);
+    color: var(--admin-text-dark);
+    padding: 0.875rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    margin-top: auto;
+}
+
+.card-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+    background: linear-gradient(135deg, var(--admin-accent-light), var(--admin-accent-dark));
+}
+
+.card-link:hover::before {
+    left: 100%;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .homeAdmin {
+        padding: 1.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .functionalities-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .homeAdmin {
+        padding: 1rem;
+    }
+
+    .homeAdmin>h1 {
+        font-size: 2.5rem;
+    }
+
+    .welcome-section {
+        padding: 2rem 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .welcome-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .welcome-content p {
+        font-size: 1rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .functionalities-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .functionality-card {
+        padding: 1.5rem;
+    }
+
+    .functionality-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .homeAdmin h2[style*="color: #2c3e50"] {
+        font-size: 2rem !important;
+        margin-bottom: 2rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .homeAdmin {
+        padding: 0.75rem;
+    }
+
+    .homeAdmin>h1 {
+        font-size: 2rem;
+    }
+
+    .welcome-section {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+
+    .welcome-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .welcome-content p {
+        font-size: 0.9rem;
+    }
+
+    .stat-card,
+    .functionality-card {
+        padding: 1.25rem;
+        border-radius: 16px;
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+    }
+
+    .functionality-card h3 {
+        font-size: 1.1rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .functionality-card h3 i {
+        margin: 0 auto;
+    }
+
+    .card-link {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Estados de carga y hover mejorados */
+.stat-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.stat-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.functionality-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.functionality-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.functionality-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.functionality-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.functionality-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.functionality-card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.functionality-card:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+.functionality-card:nth-child(8) {
+    animation-delay: 0.8s;
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus visible para navegación por teclado */
+.card-link:focus-visible {
+    outline: 2px solid var(--admin-accent);
+    outline-offset: 2px;
+}
+
+/* Efectos adicionales para interactividad */
+.stat-card:hover .stat-value {
+    color: var(--admin-accent);
+    transition: color var(--transition-normal);
+}
+
+.functionality-card:hover h3 i {
+    background: var(--admin-accent);
+    color: white;
+    transform: scale(1.1);
+    transition: all var(--transition-normal);
+}
+
+/* Indicadores de estado para las estadísticas */
+.stat-card[data-trend="up"]::after {
+    content: '↗';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: var(--admin-success);
+    opacity: 0.7;
+}
+
+.stat-card[data-trend="down"]::after {
+    content: '↘';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: var(--admin-error);
+    opacity: 0.7;
+}
+
+/* Mejoras para pantallas grandes */
+@media (min-width: 1400px) {
+    .homeAdmin {
+        padding: 3rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .functionalities-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

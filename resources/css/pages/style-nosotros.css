@@ -1,0 +1,230 @@
+/* ----------------------------------------------- */
+/* <!-- ------------STYLE NOSOTROS------------ --> */
+/* ----------------------------------------------- */
+
+h1, h2{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.nosotros p {padding: 10px 100px;}
+
+/* ----------------------------------------------- */
+/* <!-- -----------QUIENES NOSOTROS----------- --> */
+/* ----------------------------------------------- */
+
+.nosotros-info {
+    padding: 3rem 1.5rem;
+    background-color: var(--fondo-gris);
+}
+
+.section-title {
+    color: var(--verde-oscuro);
+    margin-bottom: 2rem;
+    position: relative;
+    text-align: center;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--verde-principal);
+    transition: width 0.4s ease;
+}
+
+.nosotros-info:hover .section-title::after {
+    width: 180px;
+}
+
+/* ----------------------------------------------- */
+/* <!-- ---------CARRUSEL DE NOSOTROS--------- --> */
+/* ----------------------------------------------- */
+#nosotrosCarrusel {
+    margin: 40px auto;
+    width: 80%;
+    height: 400px;
+    border-radius: 2%;
+    overflow: hidden;
+    position: relative; /* <- necesario para posicionar los botones */
+    z-index: 1100;
+}
+
+.carrusel-nosotros-inner {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carrusel-itemNosotros {
+    min-width: 100%;
+    height: 100%;
+}
+
+.carrusel-itemNosotros img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover; /* Recorta sin distorsionar */
+}
+
+.carrusel-btnNosotros {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.7); /* fondo semi-transparente */
+    color: #333;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.carrusel-btnNosotros.prev {
+    left: 10px;
+}
+
+.carrusel-btnNosotros.next {
+    right: 10px;
+}
+
+.carrusel-btnNosotros:hover {
+    background-color: rgba(255, 255, 255, 1);
+    color: #000;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ----------------------------------------------- */
+/* <!-- -------------MISION VISON------------- --> */
+/* ----------------------------------------------- */
+.missionvision {
+    display: flex;
+    padding: 50px 10%;
+    gap: 40px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card-missionvision{
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-missionvision:hover{
+    transform: scale(1.03);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.missionvision p{
+    padding: 10px 20px 50px 30px;
+}
+
+/* ----------------------------------------------- */
+/* <!-- ----------------VALORES--------------- --> */
+/* ----------------------------------------------- */
+.Valores {
+    padding: 40px 10%;
+}
+
+.Valores h2 {
+    text-align: center;
+}
+
+.valores-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.valores-list li {
+    flex: 1 1 250px;
+    max-width: 300px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    min-height: 220px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* importante: transición definida aquí */
+}
+
+.valores-list li:hover{
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2); /* efecto más notorio al hacer hover */
+}
+
+.icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+    color: #2facff;
+}
+
+.icon:hover{
+    animation: balanceo 0.5s ease-in-out;
+}
+
+/* Animación de balanceo */
+@keyframes balanceo {
+    0%   { transform: scale(1.1) rotate(0deg); }
+    25%  { transform: scale(1.1) rotate(1deg); }
+    50%  { transform: scale(1.1) rotate(-1deg); }
+    75%  { transform: scale(1.1) rotate(1deg); }
+    100% { transform: scale(1.1) rotate(0deg); }
+}
+
+strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* ----------------------------------------------- */
+/* <!-- ----------------OUR TEAM-------------- --> */
+/* ----------------------------------------------- */
+.our-team{
+    background-color: var(--fondo-claro);
+}
+
+
+/* ----------------------------------------------- */
+/* <!-- ---------------RESPONSIVE------------- --> */
+/* ----------------------------------------------- */
+@media screen and (max-width: 768px) {
+    .nosotros p {
+        padding: 10px 40px;
+        font-size: 0.8rem;
+    }
+    h1, h2{
+        font-size: 1.2rem;
+    }
+
+    .valores-list li{
+        font-size: 0.9rem;
+    }
+
+    .icon{
+        margin-bottom: 0px;
+    }
+}
+
+@media screen and (max-width: 425px) {
+    .nosotros p {padding: 10px;}
+}

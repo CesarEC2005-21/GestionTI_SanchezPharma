@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('username', 255)->nullable()->after('name');
+            $table->string('telefono', 9)->nullable()->after('password');
+            $table->string('dni', 8)->nullable()->after('telefono');
+            $table->enum('rol', ['cliente', 'admin'])->default('cliente')->after('dni');
+            $table->timestamp('ultimo_login')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn(['username', 'telefono', 'dni', 'rol', 'ultimo_login']);
+        });
+    }
+};

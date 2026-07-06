@@ -1,0 +1,161 @@
+/* --------------------------------------------- */
+/* ------------ Reset global básico ------------ */
+/* --------------------------------------------- */
+
+/* Inncluimos una fuente para usarlo de manera global */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital@0;1&family=Noto+Serif+Ahom&family=Oxanium:wght@200..800&family=Quicksand:wght@300..700&display=swap" rel="stylesheet');
+
+/* Aplica a todos los elementos del documento */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+}
+
+/* Configura el modelo de caja para todos los elementos y pseudoelementos */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* Incluye padding y border dentro del ancho y alto definidos */
+}
+
+/* ---------------------------------- */
+/* Preestablecer variables de colores */
+/* ---------------------------------- */
+:root {
+    /* Fondo */
+    --fondo-gris: #f4f4f4;
+    --fondo-claro: #ffffff;
+
+    /* Colores principales */
+    --verde-principal: #08c18a;
+    --verde-claro: #41e3af;
+    --verde-oscuro: #027d5b;
+
+    /* Texto */
+    --texto-principal: #333;
+    --texto-claro: #eaeaea;
+    --texto-oscuro: #1f1f1f;
+
+    /* Grises de apoyo */
+    
+    --gris-claro: #f0f0f0;
+    --gris-medio: #cccccc;
+    --gris-oscuro: #4a4a4a; 
+   
+
+    /* Accentos */
+    --acento: #ffbf00;
+    --error: #e74c3c;
+}
+
+/* ------------------ */
+/* body               */
+/* ------------------ */
+body {
+    background-color: var(--verde-principal);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+/* ------------------ */
+/* main-content       */
+/* ------------------ */
+.main-content{
+    max-width: 1900px;
+    height: 100%;
+    padding: 0;
+    margin: 0 auto;
+    background-color: #fff;
+}
+
+/* ------------------ */
+/* Encabezados        */
+/* ------------------ */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--verde-principal); /* verde vibrante */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ------------------ */
+/* Párrafos y texto   */
+/* ------------------ */
+p {
+    color: var(--texto-principal);
+    font-size: 1rem;
+}
+
+/* Estilos para la paginación personalizada */
+/* ---------------------------------------- */
+.custom-pagination {
+    margin: 3rem 0 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.custom-pagination ul {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.custom-pagination li {
+    margin: 0;
+}
+
+.custom-pagination li a,
+.custom-pagination li span {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    min-width: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Elementos activos y deshabilitados */
+.custom-pagination li.active span {
+    background-color: var(--verde-principal);
+    color: white;
+    font-weight: 600;
+    border: 1px solid var(--verde-principal);
+}
+
+.custom-pagination li.disabled span {
+    color: var(--gris-medio);
+    background-color: var(--gris-claro);
+    border: 1px solid var(--gris-medio);
+    cursor: not-allowed;
+}
+
+/* Elementos clickeables */
+.custom-pagination li a {
+    color: var(--verde-principal);
+    background-color: white;
+    border: 1px solid var(--gris-medio);
+}
+
+.custom-pagination li a:hover {
+    background-color: var(--verde-claro);
+    color: white;
+    border-color: var(--verde-claro);
+}
+
+/* Botones de navegación (Anterior/Siguiente) */
+.custom-pagination li:first-child a,
+.custom-pagination li:first-child span,
+.custom-pagination li:last-child a,
+.custom-pagination li:last-child span {
+    padding: 0.6rem 1.2rem;
+}
+
+
+
+

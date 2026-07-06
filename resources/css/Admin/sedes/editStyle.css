@@ -1,0 +1,876 @@
+/* ============================================= */
+/* ESTILOS PARA EDITAR SEDE - MODERNOS */
+/* ============================================= */
+
+/* Contenedor principal */
+.admin-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== */
+/* APARTADO SUPERIOR */
+/* ==================== */
+.apartado-superior {
+    background: var(--gradiente-azul);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: var(--radio-xl);
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--sombra-lg);
+}
+
+.apartado-superior::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}
+
+.apartado-superior p:first-child {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.apartado-superior h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    background: none;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.apartado-superior h1::before {
+    content: "🏢";
+    font-size: 0.8em;
+}
+
+.apartado-superior p:last-child {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: white;
+    margin-bottom: 0;
+}
+
+/* =================== */
+/* NAVEGACIÓN ADMINISTRATIVA */
+/* =================== */
+.admin-navigation {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    padding: 1.5rem 2rem;
+    border-radius: var(--radio-lg);
+    margin-bottom: 2rem;
+    border: 1px solid var(--azul-claro);
+    box-shadow: var(--sombra-sm);
+}
+
+.admin-navigation h4 {
+    color: var(--azul-profundo);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-navigation h4::before {
+    content: "⚡";
+    font-size: 1.2rem;
+}
+
+.admin-navigation a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    margin-right: 1rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-principal) 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radio-md);
+    font-weight: 500;
+    transition: all var(--transition-normal);
+    box-shadow: var(--sombra-sm);
+}
+
+.admin-navigation a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+    filter: brightness(1.1);
+}
+
+.admin-navigation a::before {
+    content: "→";
+    font-weight: bold;
+    transition: transform var(--transition-fast);
+}
+
+.admin-navigation a:hover::before {
+    transform: translateX(3px);
+}
+
+/* =================== */
+/* FORMULARIO DE EDICIÓN */
+/* =================== */
+.edit-form {
+    background: white;
+    border-radius: var(--radio-xl);
+    padding: 3rem;
+    box-shadow: var(--sombra-lg);
+    border: 1px solid var(--gris-200);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.edit-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradiente-azul);
+}
+
+/* =================== */
+/* GRUPOS DE FORMULARIO */
+/* =================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.form-group label {
+    color: var(--azul-profundo);
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-group label::before {
+    content: "•";
+    color: var(--azul-principal);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Iconos específicos para cada campo */
+.form-group:has(input[name="nombre"]) label::before {
+    content: "🏢";
+    font-size: 1rem;
+}
+
+.form-group:has(input[name="direccion"]) label::before {
+    content: "🌍";
+    font-size: 1rem;
+}
+
+.form-group:has(input[name="latitud"]) label::before {
+    content: "🌐";
+    font-size: 1rem;
+}
+
+.form-group:has(input[name="longitud"]) label::before {
+    content: "🌐";
+    font-size: 1rem;
+}
+
+.form-group:has(input[name="telefono"]) label::before {
+    content: "📱";
+    font-size: 1rem;
+}
+
+.form-group:has(select[name="estado"]) label::before {
+    content: "🔄";
+    font-size: 1rem;
+}
+
+/* =================== */
+/* CAMPOS DE ENTRADA */
+/* =================== */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--gris-300);
+    border-radius: var(--radio-md);
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+    background: white;
+    color: var(--texto-oscuro);
+    box-shadow: var(--sombra-sm);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: var(--azul-claro);
+    box-shadow: var(--sombra-md);
+}
+
+/* =================== */
+/* CAMPOS ESPECÍFICOS */
+/* =================== */
+
+/* Campo de nombre destacado */
+.form-group:has(input[name="nombre"]) {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.02) 0%, rgba(30, 58, 138, 0.02) 100%);
+    padding: 1.5rem;
+    border-radius: var(--radio-md);
+    border: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.form-group:has(input[name="nombre"]) input {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-color: var(--azul-claro);
+    font-weight: 600;
+    color: var(--azul-profundo);
+    font-size: 1.1rem;
+}
+
+/* Campos de coordenadas */
+.coordinate-input {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-color: var(--azul-claro);
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--azul-profundo);
+}
+
+.coordinate-input:focus {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-color: var(--azul-principal);
+}
+
+/* Select personalizado */
+.form-group select {
+    background: white url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e") no-repeat right 0.75rem center/1.5em 1.5em;
+    appearance: none;
+    padding-right: 3rem;
+}
+
+.form-group select:focus {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%232563eb' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+}
+
+/* =================== */
+/* CONTENEDOR DEL MAPA */
+/* =================== */
+.map-container {
+    background: white;
+    border-radius: var(--radio-xl);
+    padding: 2rem;
+    box-shadow: var(--sombra-lg);
+    border: 1px solid var(--gris-200);
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.map-container h3 {
+    color: var(--azul-profundo);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.map-container h3::before {
+    content: "🗺️";
+    font-size: 1.25rem;
+}
+
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-md);
+    border: 2px solid var(--azul-claro);
+    transition: all var(--transition-normal);
+}
+
+#map:hover {
+    border-color: var(--azul-principal);
+    box-shadow: var(--sombra-lg);
+}
+
+.coordinates-info {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radio-md);
+    margin-top: 1rem;
+    border-left: 4px solid var(--azul-principal);
+    box-shadow: var(--sombra-sm);
+}
+
+.coordinates-info p {
+    margin: 0;
+    color: var(--azul-profundo);
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.coordinates-info p::before {
+    content: "💡";
+    font-size: 1.1rem;
+}
+
+/* =================== */
+/* MENSAJES DE ERROR */
+/* =================== */
+.error {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radio-md);
+    margin-top: 0.5rem;
+    border-left: 4px solid #dc2626;
+    box-shadow: var(--sombra-sm);
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.error::before {
+    content: "⚠️";
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* =================== */
+/* INDICADORES DE CAMPOS REQUERIDOS */
+/* =================== */
+.form-group:has(input[required]) label::after,
+.form-group:has(select[required]) label::after {
+    content: "*";
+    color: #dc2626;
+    font-weight: bold;
+    margin-left: 0.25rem;
+    font-size: 1.2rem;
+}
+
+/* =================== */
+/* CONTENEDOR DE BOTONES */
+/* =================== */
+.btn-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--gris-200);
+}
+
+.btn {
+    padding: 1rem 2rem;
+    border-radius: var(--radio-md);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all var(--transition-normal);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--sombra-md);
+    min-width: 180px;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--gradiente-azul);
+    color: white;
+}
+
+.btn-primary::before {
+    content: "💾";
+    font-size: 1rem;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--gris-100) 0%, var(--gris-200) 100%);
+    color: var(--texto-oscuro);
+    border: 1px solid var(--gris-300);
+}
+
+.btn-secondary::before {
+    content: "❌";
+    font-size: 1rem;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-principal) 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-lg);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-lg);
+    filter: brightness(1.1);
+}
+
+/* =================== */
+/* ESTADOS DE VALIDACIÓN */
+/* =================== */
+
+/* Campo válido */
+.form-group input:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+}
+
+/* Campo inválido */
+.form-group input:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: #dc2626;
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+}
+
+/* =================== */
+/* RESPONSIVE DESIGN */
+/* =================== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .admin-container {
+        padding: 1.5rem;
+    }
+    
+    .edit-form {
+        padding: 2rem;
+    }
+    
+    .apartado-superior h1 {
+        font-size: 2rem;
+    }
+    
+    #map {
+        height: 350px;
+    }
+    
+    .btn-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Móviles grandes */
+@media (max-width: 768px) {
+    .admin-container {
+        padding: 1rem;
+    }
+    
+    .apartado-superior {
+        padding: 2rem 1.5rem;
+    }
+    
+    .admin-navigation {
+        padding: 1rem 1.5rem;
+    }
+    
+    .admin-navigation a {
+        display: block;
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+        text-align: center;
+    }
+    
+    .edit-form {
+        padding: 1.5rem;
+        gap: 1.5rem;
+    }
+    
+    .apartado-superior h1 {
+        font-size: 1.8rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .form-group:has(input[name="nombre"]) {
+        padding: 1rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 0.875rem 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .map-container {
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+    
+    #map {
+        height: 300px;
+    }
+    
+    .coordinates-info {
+        padding: 0.875rem 1rem;
+    }
+    
+    .btn {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
+        min-width: auto;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+    .apartado-superior h1 {
+        font-size: 1.5rem;
+    }
+    
+    .form-group label {
+        font-size: 0.9rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.9rem;
+    }
+    
+    .map-container h3 {
+        font-size: 1.25rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    #map {
+        height: 250px;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+    }
+    
+    .coordinates-info p {
+        font-size: 0.85rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}
+
+/* =================== */
+/* ANIMACIONES ADICIONALES */
+/* =================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    .form-group:hover {
+        animation: formGroupHover 0.3s ease-out;
+    }
+    
+    @keyframes formGroupHover {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(5px);
+        }
+    }
+    
+    .btn:hover {
+        animation: buttonPulse 0.6s ease-in-out;
+    }
+    
+    @keyframes buttonPulse {
+        0%, 100% {
+            transform: translateY(-3px) scale(1);
+        }
+        50% {
+            transform: translateY(-3px) scale(1.02);
+        }
+    }
+    
+    .map-container:hover {
+        animation: mapGlow 0.8s ease-in-out;
+    }
+    
+    @keyframes mapGlow {
+        0%, 100% {
+            box-shadow: var(--sombra-lg);
+        }
+        50% {
+            box-shadow: 0 10px 25px -3px rgba(37, 99, 235, 0.1), 0 4px 6px -2px rgba(37, 99, 235, 0.05);
+        }
+    }
+}
+
+/* =================== */
+/* ESTADOS DE FOCUS PARA ACCESIBILIDAD */
+/* =================== */
+.admin-navigation a:focus,
+.btn:focus,
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--azul-principal);
+    outline-offset: 2px;
+}
+
+/* =================== */
+/* MEJORAS DE CONTRASTE PARA ACCESIBILIDAD */
+/* =================== */
+@media (prefers-contrast: high) {
+    .apartado-superior {
+        background: var(--azul-profundo);
+    }
+    
+    .edit-form,
+    .map-container {
+        border: 2px solid var(--azul-principal);
+    }
+    
+    .form-group input,
+    .form-group select {
+        border: 2px solid var(--azul-principal);
+    }
+    
+    .error {
+        border: 2px solid #dc2626;
+    }
+}
+
+/* =================== */
+/* EFECTOS ESPECIALES */
+/* =================== */
+
+/* Hover effect para las tarjetas principales */
+.edit-form:hover,
+.map-container:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-xl);
+    transition: all var(--transition-normal);
+}
+
+/* Efecto de escritura para campos de texto */
+.form-group input:focus {
+    animation: typing 0.3s ease-out;
+}
+
+@keyframes typing {
+    from {
+        border-color: var(--gris-300);
+    }
+    to {
+        border-color: var(--azul-principal);
+    }
+}
+
+/* Efecto especial para coordenadas */
+.coordinate-input:focus {
+    animation: coordinateGlow 0.5s ease-out;
+}
+
+@keyframes coordinateGlow {
+    0% {
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.2);
+    }
+    100% {
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+}
+
+/* Efecto para el botón de actualizar */
+.btn-primary:active {
+    animation: saving 0.8s ease-in-out;
+}
+
+@keyframes saving {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateY(-3px) scale(0.98);
+    }
+}
+
+/* =================== */
+/* MEJORAS VISUALES ESPECÍFICAS */
+/* =================== */
+
+/* Separador visual entre secciones */
+.form-group:nth-child(3)::after {
+    content: "";
+    position: absolute;
+    bottom: -1rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(135deg, var(--azul-claro) 0%, transparent 100%);
+    border-radius: var(--radio-sm);
+}
+
+/* Destacar el campo de estado */
+.form-group:has(select[name="estado"]) {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.02) 0%, rgba(5, 150, 105, 0.02) 100%);
+    padding: 1rem;
+    border-radius: var(--radio-md);
+    border: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+.form-group:has(select[name="estado"]) select {
+    background-color: #f0fdf4;
+    border-color: #10b981;
+    color: #065f46;
+    font-weight: 600;
+}
+
+/* Efecto especial para el mapa */
+.leaflet-popup-content-wrapper {
+    border-radius: var(--radio-md) !important;
+    box-shadow: var(--sombra-lg) !important;
+}
+
+.leaflet-popup-content {
+    font-family: inherit !important;
+    color: var(--azul-profundo) !important;
+}
+
+.leaflet-popup-content b {
+    color: var(--azul-principal) !important;
+    font-size: 1.1em !important;
+}
+
+/* Indicador de carga para geocodificación */
+.form-group:has(input[name="direccion"]) {
+    position: relative;
+}
+
+.form-group:has(input[name="direccion"])::after {
+    position: absolute;
+    right: 1rem;
+    top: 2.5rem;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Efecto de conexión entre coordenadas y mapa */
+.coordinate-input:focus + .coordinate-input:focus {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+}
+
+/* Tooltip para información adicional */
+.coordinates-info:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+    transition: all var(--transition-normal);
+}
+
+/* Efecto de validación en tiempo real */
+.form-group input:valid {
+    position: relative;
+}
+
+.form-group input:valid::after {
+    content: "✓";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #10b981;
+    font-weight: bold;
+    font-size: 1.2rem;
+}

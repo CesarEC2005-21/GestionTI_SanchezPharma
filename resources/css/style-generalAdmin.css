@@ -1,0 +1,300 @@
+/* --------------------------------------------- */
+/* ------------ Reset global básico ------------ */
+/* --------------------------------------------- */
+
+/* Fuente principal */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ---------------------------------- */
+/* Variables de colores azules        */
+/* ---------------------------------- */
+:root {
+    /* Paleta de colores para administrador */
+    --admin-primary: #1e293b;
+    --admin-secondary: #334155;
+    --admin-accent: #f59e0b;
+    --admin-accent-light: #fbbf24;
+    --admin-accent-dark: #d97706;
+    --admin-background: #0f172a;
+    --admin-surface: #1e293b;
+    --admin-surface-light: #334155;
+    --admin-text: #f8fafc;
+    --admin-text-muted: #cbd5e1;
+    --admin-text-dark: #0f172a;
+    --admin-error: #ef4444;
+    --admin-success: #10b981;
+    --admin-warning: #f59e0b;
+    --admin-info: #3b82f6;
+    --admin-border: #475569;
+    --admin-shadow: rgba(15, 23, 42, 0.5);
+
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+    --gradient-accent: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-light));
+    --gradient-surface: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.9));
+
+    /* Azules principales */
+    --azul-principal: #2563eb;      /* Azul vibrante */
+    --azul-claro: #93c5fd;          /* Azul claro */
+    --azul-oscuro: #1e40af;         /* Azul oscuro */
+    --azul-profundo: #1e3a8a;       /* Azul profundo */
+    
+    /* Degradados azules */
+    --gradiente-azul: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-profundo) 100%);
+    
+    /* Fondos */
+    --fondo-oscuro: #0f172a;        /* Fondo oscuro */
+    --fondo-semi-oscuro: #1e293b;   /* Fondo intermedio */
+    --fondo-claro: #f8fafc;         /* Fondo claro */
+    
+    /* Textos */
+    --texto-oscuro: #0f172a;       /* Texto oscuro */
+    --texto-medio: #334155;         /* Texto medio */
+    --texto-claro: #e2e8f0;         /* Texto claro */
+    --texto-blanco: #ffffff;        /* Texto blanco */
+    
+    /* Grises modernos */
+    --gris-100: #f1f5f9;
+    --gris-200: #e2e8f0;
+    --gris-300: #cbd5e1;
+    --gris-400: #94a3b8;
+    --gris-500: #64748b;
+    
+    /* Colores funcionales */
+    --exito: #10b981;               /* Verde */
+    --advertencia: #f59e0b;         /* Amarillo */
+    --error: #ef4444;               /* Rojo */
+    --info: #3b82f6;                /* Azul información */
+    
+    /* Sombras */
+    --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+    --sombra-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --sombra-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.1);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.15);
+    --shadow-lg: 0 8px 25px rgba(15, 23, 42, 0.2);
+    --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.3);
+    
+    /* Bordes */
+    --radio-sm: 4px;
+    --radio-md: 8px;
+    --radio-lg: 12px;
+    --radio-xl: 16px;
+    
+    /* Transiciones */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* ------------------ */
+/* Estilos base       */
+/* ------------------ */
+body {
+    background-color: var(--advertencia);
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* ------------------ */
+/* Contenido principal*/
+/* ------------------ */
+.main-content {
+    max-width: 2560px;
+    min-height: 100vh;
+    margin: 0 auto;
+    margin-top: 70px;
+    padding: 10px 0px 50px 70px;
+    background-color: var(--fondo-claro);
+    transition: padding-left 0.3s ease;
+}
+/* Ajustar contenido principal para el header fijo */
+
+.main-content.expanded {
+    padding-left: 200px;
+}
+
+/* ------------------ */
+/* Encabezados        */
+/* ------------------ */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--azul-profundo);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    background: var(--gradiente-azul);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: none;
+}
+
+h2 {
+    font-size: 2rem;
+    border-bottom: 2px solid var(--azul-claro);
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    font-size: 1.75rem;
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+/* ------------------ */
+/* Texto y párrafos   */
+/* ------------------ */
+p {
+    color: var(--texto-medio);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+/* ------------------ */
+/* Enlaces            */
+/* ------------------ */
+a {
+    color: var(--azul-principal);
+    text-decoration: none;
+    transition: var(--transicion-rapida);
+}
+
+a:hover {
+    color: var(--azul-oscuro);
+}
+
+/* ------------------ */
+/* Elementos de forma */
+/* ------------------ */
+button, .btn {
+    background-color: var(--azul-principal);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radio-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transicion-normal);
+    box-shadow: var(--sombra-sm);
+}
+
+button:hover, .btn:hover {
+    background-color: var(--azul-oscuro);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+}
+
+/* ------------------ */
+/* Utilidades         */
+/* ------------------ */
+.text-azul {
+    color: var(--azul-principal);
+}
+
+.bg-azul {
+    background-color: var(--azul-principal);
+}
+
+.bg-azul-claro {
+    background-color: var(--azul-claro);
+}
+
+.border-azul {
+    border: 1px solid var(--azul-principal);
+}
+
+/* ------------------ */
+/* Responsive         */
+/* ------------------ */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+}
+
+/* ------------------ */
+/* Estilos Paginación */
+/* ------------------ */
+.custom-pagination {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.custom-pagination ul {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-sm);
+    background-color: var(--gris-100);
+    overflow: hidden;
+}
+
+.custom-pagination li {
+    margin: 0;
+}
+
+.custom-pagination a,
+.custom-pagination span {
+    display: block;
+    padding: 0.6rem 1rem;
+    font-weight: 500;
+    color: var(--azul-principal);
+    transition: var(--transicion-rapida);
+    border-right: 1px solid var(--gris-200);
+    background-color: var(--fondo-claro);
+}
+
+.custom-pagination li:last-child a,
+.custom-pagination li:last-child span {
+    border-right: none;
+}
+
+.custom-pagination a:hover {
+    background-color: var(--azul-claro);
+    color: var(--azul-profundo);
+}
+
+/* Página actual */
+.custom-pagination .active span {
+    background: var(--gradiente-azul);
+    color: white;
+    font-weight: bold;
+}
+
+/* Botón deshabilitado */
+.custom-pagination .disabled span {
+    color: var(--gris-400);
+    background-color: var(--gris-100);
+    cursor: not-allowed;
+}
